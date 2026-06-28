@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Ordering</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            text-align:center;
+        }
+        h1{
+            background:#e91e63;
+            color:white;
+            padding:15px;
+        }
+        h2{
+            margin-top:20px;
+            color:#333;
+        }
+        .menu{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:15px;
+            margin:20px;
+        }
+        .item{
+            background:white;
+            width:180px;
+            padding:10px;
+            border-radius:10px;
+            box-shadow:0 0 8px gray;
+        }
+        button{
+            background:green;
+            color:white;
+            border:none;
+            padding:5px 10px;
+            margin-top:5px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+        .remove-btn{
+            background:red;
+            margin-left:10px;
+        }
+        #cart{
+            background:white;
+            width:400px;
+            margin:20px auto;
+            padding:15px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+        ul{
+            list-style:none;
+            padding:0;
+            text-align:left;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🍴 Online Food Ordering System</h1>
+
+<h2>🥗 Veg Items</h2>
+<div class="menu">
+<script>
+const vegItems = [
+["Paneer Butter Masala",180],
+["Veg Biryani",150],
+["Masala Dosa",80],
+["Idli",40],
+["Poori",60],
+["Veg Fried Rice",140],
+["Mushroom Curry",160],
+["Chappathi",50],
+["Veg Noodles",130],
+["Gobi Manchurian",120]
+];
+
+vegItems.forEach(item=>{
+document.write(`
+<div class="item">
+<h4>${item[0]}</h4>
+<p>₹${item[1]}</p>
+<button onclick="addToCart('${item[0]}',${item[1]})">Add</button>
+</div>
+`);
+});
+</script>
+</div>
+
+<h2>🍗 Non-Veg Items</h2>
+<div class="menu">
+<script>
+const nonVegItems = [
+["Chicken Biryani",220],
+["Mutton Biryani",280],
+["Chicken Curry",200],
+["Fish Fry",180],
+["Chicken 65",170],
+["Egg Curry",140],
+["Grill Chicken",250],
+["Prawn Fry",300],
+["Chicken Noodles",190],
+["Egg Fried Rice",160]
+];
+
+nonVegItems.forEach(item=>{
+document.write(`
+<div class="item">
+<h4>${item[0]}</h4>
+<p>₹${item[1]}</p>
+<button onclick="addToCart('${item[0]}',${item[1]})">Add</button>
+</div>
+`);
+});
+</script>
+</div>
+
+<div id="cart">
+    <h2>🛒 Cart</h2>
+    <ul id="cartItems"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <button onclick="placeOrder()">Place Order</button>
+</div>
+
+<script>
+let cart = {};
+let total = 0;
+
+function addToCart(item, price){
+    if(cart[item]){
+        cart[item].qty++;
+    } else {
+        cart[item] = {price: price, qty: 1};
+    }
+    updateCart();
+}
+
+function removeItem(item){
+    delete cart[item];
+    updateCart();
+}
+
+function updateCart(){
+    let cartList = document.getElementById("cartItems");
+    cartList.innerHTML = "";
+    total = 0;
+
+    for(let item in cart){
+        let li = document.createElement("li");
+        let itemTotal = cart[item].price * cart[item].qty;
+        total += itemTotal;
+
+        li.innerHTML = 
+            item + " (x" + cart[item].qty + ") - ₹" + itemTotal +
+            `<button class="remove-btn" onclick="removeItem('${item}')">Remove</button>`;
+
+        cartList.appendChild(li);
+    }
+
+    document.getElementById("total").textContent = total;
+}
+
+function placeOrder(){
+    if(total === 0){
+        alert("Your cart is empty!");
+    } else {
+        alert("Order placed successfully! 🎉");
+        cart = {};
+        updateCart();
+    }
+}
+</script>
+
+</body>
+</html>
